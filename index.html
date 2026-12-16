@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akshat Saraf · MBA candidate &amp; CFA Level II candidate</title>
+<meta name="claude:search" content="A personal portfolio website for a finance-focused MBA candidate. Visitors watch an animated intro, read a short introduction, browse testimonials and open an interactive card deck of experience, education, credentials and projects. Navy and ivory, large friendly sans-serif type, paint-spill transitions and tilting cards, similar to a designer's portfolio landing page.">
+<meta name="description" content="Akshat Saraf — PGDM (MBA) candidate at IMT Dubai and CFA Level II candidate, with nearly three years in sales and operations and a focus on finance.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Akshat Saraf · MBA candidate & CFA Level II candidate">
+<meta property="og:description" content="Commercial instinct, sharpened by finance.">
+<meta property="og:image" content="img/portrait.jpg">
+<meta name="theme-color" content="#142D4E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;550;600;650&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23142D4E'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='%23F7F6F2' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#gate-title">Skip to content</a>
+
+<!-- ============ HOME / GATE ============ -->
+<main class="gate pre" id="gate" aria-labelledby="gate-title">
+  <div class="gate-backdrop" aria-hidden="true"></div>
+  <svg class="gate-spill" aria-hidden="true" preserveAspectRatio="none"></svg>
+
+  <header class="gate-header">
+    <nav aria-label="Profiles" id="gate-nav"></nav>
+  </header>
+
+  <section class="gate-intro">
+    <button class="gate-portrait" type="button" id="portrait-btn" aria-label="Replay the introduction">
+      <img id="portrait" alt="" width="112" height="112">
+    </button>
+    <h1 id="gate-title"><button class="greeting" type="button" id="greeting" aria-label="Replay animation"></button></h1>
+    <p class="gate-role reveal" id="role"></p>
+    <p class="gate-blurb reveal" id="blurb"></p>
+    <form class="gate-access reveal" id="access" novalidate>
+      <div class="gate-row" id="access-row"></div>
+      <p class="gate-error" id="access-error" role="alert"></p>
+    </form>
+  </section>
+
+  <div class="gate-peers reveal" id="gate-peers"></div>
+  <footer class="gate-footer reveal" id="gate-footer"></footer>
+</main>
+
+<!-- ============ PORTFOLIO GALLERY ============ -->
+<div class="gallery" id="gallery" hidden>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="header-glass" aria-hidden="true"></div>
+  <button class="signature" type="button" id="signature" aria-label="Back to top"></button>
+  <button class="about-btn" type="button" id="about-btn" aria-label="About Akshat">
+    <img class="avatar" id="avatar" alt="">
+    <span class="wave" aria-hidden="true">👋</span>
+    <span class="avatar-bubble" id="avatar-bubble"></span>
+  </button>
+
+  <section class="scrolly" id="scrolly" aria-label="Highlights">
+    <div class="stage" id="stage">
+      <div class="opening" id="opening">
+        <div class="seals" id="seals"></div>
+        <h1 id="opening-title"></h1>
+        <p class="opening-sub" id="opening-sub"></p>
+      </div>
+      <div class="deck-box" id="deck-box">
+        <div class="deck" id="deck"></div>
+        <div class="deck-caption" id="deck-caption">
+          <div class="deck-title" id="deck-title" aria-live="polite"></div>
+          <button class="deck-open" type="button" id="deck-open">Open <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></button>
+        </div>
+        <div class="deck-dots" id="deck-dots" aria-label="Cards"></div>
+      </div>
+      <button class="view-toggle" type="button" id="view-toggle" aria-label="Show all as a grid" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <div class="light" id="gallery-peers"></div>
+  <nav class="pill-row contact-strip" id="pill-row" aria-label="About and contact"></nav>
+
+  <section class="finale" aria-labelledby="finale-title">
+    <div class="finale-content">
+      <img class="finale-portrait" id="finale-portrait" alt="">
+      <h2 class="finale-statement" id="finale-title"></h2>
+      <p id="finale-note"></p>
+      <div class="finale-actions" id="finale-actions"></div>
+    </div>
+  </section>
+  <footer class="folio-footer" id="folio-footer"></footer>
+</div>
+
+<!-- ============ SHEETS (dialogs) ============ -->
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-inner">
+    <div class="sheet-bar"><span id="sheet-kicker"></span>
+      <button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body" id="sheet-body"></div>
+  </div>
+</dialog>
+
+<dialog class="sheet sheet-about" id="about" aria-label="About Akshat">
+  <div class="about-spill" id="about-spill" aria-hidden="true"></div>
+  <div class="sheet-inner">
+    <div class="sheet-bar"><span></span>
+      <button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <nav class="about-pills" id="about-pills" aria-label="Contact"></nav>
+    <div class="about-content" id="about-body"></div>
+  </div>
+</dialog>
+
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
