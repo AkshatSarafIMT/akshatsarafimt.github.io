@@ -289,10 +289,6 @@ function renderGallery() {
   $('#view-toggle').addEventListener('click', toggleGrid);
 
   mountPeers($('#gallery-peers'), { heading: 'From the people I’ve worked with' });
-  $('#pill-row').innerHTML = `<button class="pill" type="button" data-act="about">About me ${I.arrow}</button>`
-    + `<button class="pill" type="button" data-act="resume">Résumé ${I.out}</button>`
-    + links('gallery').map(pillHTML).join('')
-    + `<button class="pill" type="button" data-act="about-articles">Articles ${I.arrow}</button>`;
 
   // grain texture
   const c = document.createElement('canvas'); c.width = c.height = 140;
