@@ -1,7 +1,9 @@
 /* Akshat Saraf — portfolio interactions. Content lives in js/content.js. */
 {
 const S = window.SITE || {};
-const $ = (s, r = document) => r.querySelector(s);
+// Missing elements return a harmless stand-in, so a browser holding an older
+// cached index.html never ends up with a blank page after an update.
+const $ = (s, r = document) => r.querySelector(s) || document.createElement('div');
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
