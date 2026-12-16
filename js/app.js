@@ -460,6 +460,53 @@ function hideScrollHint() {
   const h = $('#scroll-hint'); h.classList.remove('show');
   setTimeout(() => { if (!h.classList.contains('show')) h.hidden = true }, 400);
 }
+/* End of page: a paper plane flies from the bottom of the screen to the photo button */
+let planeBusy = false, planeLast = 0;
+function flyPlane() {
+  const btn = $('#about-btn'), plane = $('#plane'), path = $('#plane-path'), trail = $('#plane-trail'), note = $('#plane-note');
+  if (planeBusy || gallery.hidden || about.open) return;
+  planeBusy = true; planeLast = Date.now();
+  const r = btn.getBoundingClientRect();
+  const W = innerWidth, H = innerHeight;
+  const p0 = { x: W * 0.18, y: H - 90 };                          // start low on the left
+  const p3 = { x: r.left + r.width / 2, y: r.top + r.height / 2 }; // the photo
+  const c1 = { x: W * 0.78, y: H * 0.95 }, c2 = { x: W * 0.15, y: H * 0.25 };
+  const pt = t => { const u = 1 - t; return {
+    x: u*u*u*p0.x + 3*u*u*t*c1.x + 3*u*t*t*c2.x + t*t*t*p3.x,
+    y: u*u*u*p0.y + 3*u*u*t*c1.y + 3*u*t*t*c2.y + t*t*t*p3.y } };
+  const done = () => {
+    plane.classList.remove('flying'); note.classList.remove('show');
+    btn.classList.add('landed'); nudgeAvatar();
+    setTimeout(() => btn.classList.remove('landed'), 1600);
+    trail.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, delay: 700, fill: 'forwards' });
+    setTimeout(() => { planeBusy = false }, 1700);
+  };
+  if (RM) { done(); return }
+  path.setAttribute('d', `M${p0.x} ${p0.y}C${c1.x} ${c1.y} ${c2.x} ${c2.y} ${p3.x} ${p3.y}`);
+  trail.getAnimations().forEach(a => a.cancel());
+  const len = path.getTotalLength();
+  const frames = [], N = 48;
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, a = pt(t), b = pt(Math.min(1, t + .01)), c = pt(Math.max(0, t - .01));
+    const ang = Math.atan2(b.y - c.y, b.x - c.x) * 180 / Math.PI + 45;   // plane art points up-right
+    const s = t > .88 ? 1 - (t - .88) * 4.5 : 1;
+    frames.push({ transform: `translate(${a.x - 22}px,${a.y - 22}px) rotate(${ang}deg) scale(${s})`, offset: t });
+  }
+  note.style.left = p0.x + 'px'; note.style.top = (p0.y - 64) + 'px';
+  note.classList.add('show');
+  plane.classList.add('flying');
+  const dur = 2400;
+  trail.style.opacity = 1;
+  // the trail draws itself behind the plane
+  path.getAnimations().forEach(a => a.cancel());
+  path.animate([{ strokeDasharray: `0 ${len}` }, { strokeDasharray: `${len} 0` }], { duration: dur, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards' });
+  plane.animate(frames, { duration: dur, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards' }).finished.then(done);
+}
+addEventListener('scroll', () => {
+  if (gallery.hidden || planeBusy || Date.now() - planeLast < 9000) return;
+  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 60) flyPlane();
+}, { passive: true });
+
 addEventListener('scroll', () => {
   if (gallery.hidden || store.get('seenAbout') === '1' || scrollHintIdx >= scrollHintAt.length) return;
   const p = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
