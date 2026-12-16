@@ -35,13 +35,13 @@ svg{flex-shrink:0}
 .pill svg{width:18px;height:18px}
 .pill-ph{background:transparent;box-shadow:inset 0 0 0 1px rgba(247,246,242,.35)}
 
-.gate-intro{width:min(620px,100% - 48px);min-height:calc(90svh - 94px);margin:0 auto;padding:50px 0 92px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.gate-intro{width:min(680px,100% - 48px);min-height:calc(90svh - 94px);margin:0 auto;padding:50px 0 92px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .gate-portrait{position:relative;width:112px;height:112px;margin:0 0 26px;padding:0;border:0;border-radius:50%;background:none;transform-origin:50% 100%;transition:transform .35s var(--ease)}
 .gate-portrait img{width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 0 0 0 rgba(247,246,242,0);transition:box-shadow .3s}
 .gate-portrait:hover{transform:scale(1.04) rotate(-3deg)}
 .gate-portrait:hover img{box-shadow:0 0 0 6px rgba(247,246,242,.14)}
 .gate-portrait:active{transform:scale(.94,1.06)}
-#gate-title{margin:0;font-size:clamp(48px,5.7vw,78px);font-weight:500;letter-spacing:-.065em;line-height:1.08}
+#gate-title{margin:0;font-family:"Fraunces",Georgia,"Times New Roman",serif;font-optical-sizing:auto;font-size:clamp(46px,7.6vw,108px);white-space:nowrap;font-weight:400;letter-spacing:-.035em;line-height:1.02}
 .greeting{display:inline-block;margin:0;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:inherit}
 .greeting:focus-visible{outline-offset:10px;border-radius:4px}
 .lg{position:relative;display:inline-block;white-space:pre}
@@ -60,8 +60,8 @@ svg{flex-shrink:0}
 .lg.pop .lg-t{animation:popt .5s var(--ease)}
 @keyframes popt{0%,40%{opacity:0}100%{opacity:1}}
 
-.gate-role{margin:18px 0 0;font-size:15px;line-height:1.5;color:#C3CFDC}
-.gate-blurb{max-width:570px;margin:24px 0 0;font-size:clamp(20px,2vw,24px);line-height:1.45;letter-spacing:-.035em;text-wrap:pretty}
+.gate-role{margin:22px 0 0;font-size:13px;font-weight:500;line-height:1.6;letter-spacing:.14em;text-transform:uppercase;color:#AFC0D3}
+.gate-blurb{max-width:600px;margin:26px 0 0;font-size:clamp(20px,2.1vw,25px);font-weight:400;line-height:1.5;letter-spacing:-.02em;color:rgba(247,246,242,.9);text-wrap:pretty}
 .gate-access{width:100%;margin:38px 0 0;text-align:left}
 .gate-row{display:flex;gap:10px}
 .field{position:relative;flex:1 1 0;isolation:isolate}
@@ -457,8 +457,8 @@ svg{flex-shrink:0}
   .pill{gap:6px;padding:10px 12px;font-size:12px}
   .gate-intro{width:calc(100% - 40px);min-height:calc(90svh - 80px);padding:42px 0 68px}
   .gate-portrait{width:92px;height:92px;margin-bottom:24px}
-  .gate-role{max-width:280px;margin-top:16px;font-size:14px}
-  .gate-blurb{margin-top:20px;font-size:20px}
+  .gate-role{max-width:300px;margin-top:16px;font-size:11.5px;letter-spacing:.12em}
+  .gate-blurb{margin-top:20px;font-size:19px}
   .gate-access{margin-top:30px}
   .gate-row{flex-direction:column}
   .field,.soft-btn{flex:1 1 auto;width:100%}
