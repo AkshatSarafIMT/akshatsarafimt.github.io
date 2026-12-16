@@ -255,7 +255,8 @@ function renderGallery() {
   $('#finale-portrait').src = P.portrait;
   $('#finale-title').textContent = S.finale?.statement || '';
   $('#finale-note').textContent = S.finale?.note || '';
-  $('#finale-actions').innerHTML = `<button class="btn" type="button" data-act="about">About me ${I.arrow}</button><button class="btn ghost" type="button" data-act="resume">Résumé ${I.doc}</button>`;
+  $('#finale-actions').innerHTML = `<button class="btn" type="button" data-act="about">About me ${I.arrow}</button><button class="btn ghost" type="button" data-act="resume">Résumé ${I.doc}</button>`
+    + links('gallery').filter(l => !l.ph && l.k === 'linkedin').map(l => `<a class="btn ghost" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} ${I.out}</a>`).join('');
   $('#folio-footer').innerHTML = footerHTML('gallery');
 
   // opening: seals + rotating headline

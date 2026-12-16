@@ -37,7 +37,7 @@ window.SITE = {
   /* Contact details are NOT published until you fill them in.
      Leave a field "" to keep it hidden.                                    */
   contact: {
-    linkedin: "",            // e.g. "https://www.linkedin.com/in/your-handle"
+    linkedin: "https://www.linkedin.com/in/akshat-saraf-98a9a72b1",
     email: "",               // e.g. "akshat@example.com"  (only if you approve)
     phone: ""                // optional; most people leave this off a public site
   },
