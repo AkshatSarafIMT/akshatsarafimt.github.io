@@ -446,20 +446,6 @@ addEventListener('scroll', () => {
 }, { passive: true });
 addEventListener('resize', () => requestAnimationFrame(layoutDeck));
 
-/* While scrolling, point visitors to the photo button (until they open About) */
-const scrollHintAt = [0.18, 0.5, 0.82];
-let scrollHintIdx = 0, scrollHintT = 0;
-function showScrollHint() {
-  const h = $('#scroll-hint');
-  h.hidden = false; h.classList.remove('show'); void h.offsetWidth; h.classList.add('show');
-  nudgeAvatar();
-  clearTimeout(scrollHintT);
-  scrollHintT = setTimeout(hideScrollHint, 4800);
-}
-function hideScrollHint() {
-  const h = $('#scroll-hint'); h.classList.remove('show');
-  setTimeout(() => { if (!h.classList.contains('show')) h.hidden = true }, 400);
-}
 /* End of page: a paper plane flies from the bottom of the screen to the photo button */
 let planeBusy = false, planeLast = 0;
 function flyPlane() {
@@ -505,15 +491,6 @@ function flyPlane() {
 addEventListener('scroll', () => {
   if (gallery.hidden || planeBusy || Date.now() - planeLast < 9000) return;
   if (scrollY + innerHeight >= document.documentElement.scrollHeight - 60) flyPlane();
-}, { passive: true });
-
-addEventListener('scroll', () => {
-  if (gallery.hidden || store.get('seenAbout') === '1' || scrollHintIdx >= scrollHintAt.length) return;
-  const p = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  if (p >= scrollHintAt[scrollHintIdx]) {
-    while (scrollHintIdx < scrollHintAt.length && p >= scrollHintAt[scrollHintIdx]) scrollHintIdx++;
-    showScrollHint();
-  }
 }, { passive: true });
 
 /* =========================================================
@@ -705,7 +682,7 @@ function startAvatarHint() {
   if (!RM) hintTimer = setInterval(nudgeAvatar, 7000);
 }
 function stopAvatarHint() {
-  store.set('seenAbout', '1'); clearInterval(hintTimer); hideScrollHint();
+  store.set('seenAbout', '1'); clearInterval(hintTimer);
   $('#about-btn').classList.remove('hint', 'nudge', 'greet');
 }
 async function enterGallery(from) {
