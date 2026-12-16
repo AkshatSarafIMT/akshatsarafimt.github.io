@@ -154,6 +154,20 @@ svg{flex-shrink:0}
 @keyframes wave{0%{transform:scale(0)}15%{transform:scale(1) rotate(0)}30%{transform:scale(1) rotate(18deg)}45%{transform:scale(1) rotate(-10deg)}60%{transform:scale(1) rotate(16deg)}75%{transform:scale(1) rotate(-4deg)}90%{transform:scale(1) rotate(0)}100%{transform:scale(0)}}
 .avatar-bubble{position:absolute;top:9px;right:57px;padding:8px 12px;border-radius:20px 20px 4px 20px;background:#fff;font-size:11px;white-space:nowrap;opacity:0;pointer-events:none;box-shadow:0 4px 18px rgba(23,23,23,.06);transition:opacity .2s}
 .about-btn:hover .avatar-bubble,.about-btn:focus-visible .avatar-bubble,.about-btn.greet .avatar-bubble{opacity:1}
+/* "click me" hint: sonar rings, arrow badge and a periodic hop */
+.about-btn::before,.about-btn::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--navy);opacity:0;pointer-events:none}
+.about-btn.hint::before{animation:sonar 2.4s cubic-bezier(.2,.6,.3,1) infinite}
+.about-btn.hint::after{animation:sonar 2.4s cubic-bezier(.2,.6,.3,1) 1.2s infinite}
+@keyframes sonar{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.85);opacity:0}}
+.hint-badge{position:absolute;left:-5px;bottom:-5px;width:19px;height:19px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px var(--ivory);transition:transform .3s var(--ease)}
+.hint-badge svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.about-btn:hover .hint-badge,.about-btn.nudge .hint-badge{transform:translate(-2px,2px) scale(1.15)}
+.about-btn.nudge .avatar{animation:hop .9s var(--ease)}
+@keyframes hop{0%,100%{transform:none}30%{transform:translateY(-7px) rotate(-6deg)}55%{transform:translateY(0) rotate(4deg)}75%{transform:rotate(-2deg)}}
+.avatar-bubble::after{content:" →"}
+.bb-short{display:none}
+@media (max-width:700px){.bb-long{display:none}.bb-short{display:inline}}
+@media (prefers-reduced-motion:reduce){.about-btn.hint::before{animation:none;opacity:.35;transform:scale(1.25)}.about-btn.hint::after{animation:none}}
 
 /* scroll-driven stage: opening + pinned deck */
 .scrolly{position:relative;height:calc((var(--n,6) + 1) * 100svh)}
@@ -473,7 +487,9 @@ svg{flex-shrink:0}
   .peer-card figcaption{font-size:13px}
   .signature{left:20px;top:18px;font-size:21px}
   .about-btn{width:40px;height:40px;top:20px;right:20px}
-  .avatar-bubble{display:none}
+  .avatar-bubble{top:7px;right:52px;font-size:10.5px;padding:7px 10px}
+  .about-btn:hover .avatar-bubble{opacity:0}
+  .about-btn.greet .avatar-bubble{opacity:1}
   .stage{--dw:min(100vw - 32px,(100svh - 250px) * 4 / 5)}
   .opening{padding:80px 20px 34svh}
   .seals{margin-bottom:22px}

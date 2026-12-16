@@ -251,7 +251,7 @@ function art(d) {
 function renderGallery() {
   letters($('#signature'), P.fullName);
   $('#avatar').src = P.portrait;
-  $('#avatar-bubble').textContent = `Hi, I’m ${P.firstName} — about me`;
+  $('#avatar-bubble').innerHTML = `<span class="bb-long">Hi, I’m ${esc(P.firstName)} — about me</span><span class="bb-short">About me</span>`;
   $('#finale-portrait').src = P.portrait;
   $('#finale-title').textContent = S.finale?.statement || '';
   $('#finale-note').textContent = S.finale?.note || '';
@@ -299,7 +299,7 @@ function renderGallery() {
   x.putImageData(im, 0, 0); $('.grain').style.backgroundImage = `url(${c.toDataURL()})`;
 
   $('#signature').addEventListener('click', () => scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }));
-  $('#about-btn').addEventListener('click', e => openAbout(e.currentTarget));
+  $('#about-btn').addEventListener('click', e => { stopAvatarHint(); openAbout(e.currentTarget) });
 }
 
 let rotT;
@@ -614,7 +614,28 @@ function showGallery(animate) {
   scrollTo(0, 0);
   if (animate && !RM) { gallery.classList.remove('enter'); void gallery.offsetWidth; gallery.classList.add('enter') }
   requestAnimationFrame(layoutDeck);
-  setTimeout(() => { $('#about-btn').classList.add('greet'); setTimeout(() => $('#about-btn').classList.remove('greet'), 2600) }, 1200);
+  startAvatarHint();
+}
+/* Nudge visitors toward the photo button until they open the About page */
+let hintTimer = 0;
+function nudgeAvatar() {
+  const b = $('#about-btn');
+  if (gallery.hidden || about.open) return;
+  b.classList.remove('nudge'); void b.offsetWidth;
+  b.classList.add('greet', 'nudge');
+  setTimeout(() => b.classList.remove('greet', 'nudge'), 2600);
+}
+function startAvatarHint() {
+  const b = $('#about-btn');
+  clearInterval(hintTimer);
+  if (store.get('seenAbout') === '1') { b.classList.remove('hint'); return }
+  b.classList.add('hint');
+  setTimeout(nudgeAvatar, 1200);
+  if (!RM) hintTimer = setInterval(nudgeAvatar, 7000);
+}
+function stopAvatarHint() {
+  store.set('seenAbout', '1'); clearInterval(hintTimer);
+  $('#about-btn').classList.remove('hint', 'nudge', 'greet');
 }
 async function enterGallery(from) {
   if (!unlocked()) { $('#pw')?.focus(); return }
