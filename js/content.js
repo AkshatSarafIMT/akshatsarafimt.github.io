@@ -255,6 +255,7 @@ window.SITE = {
   ],
 
   /* ---------- Articles & insights ----------
+     Hidden on the site while this list is empty; add an article to show it.
      Add pieces here. `url` can be an external link (LinkedIn, Medium) or
      a page you host. Topics are free text.                                */
   articles: [

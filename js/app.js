@@ -561,7 +561,7 @@ function renderAbout() {
     <div class="a-block ab-in"><h3>Projects & research</h3><div class="proj-grid">${projs}</div></div>
     <div class="a-block ab-in"><h3>Skills & expertise</h3><div class="skill-grid">${(S.skills || []).map(g => `<div><h3>${esc(g.group)}</h3><ul class="tags">${g.items.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>`).join('')}</div></div>
     <div class="a-block ab-in"><h3>Leadership & social impact</h3><div class="xp-list">${(S.impact || []).map(x => `<div class="xl"><span class="mono">${esc(x.short || x.org.split(' ').map(w => w[0]).join('').slice(0, 3))}</span><strong>${esc(x.role)}, ${esc(x.org)}</strong><span>${esc(x.dates)}</span><em>${x.points.map(esc).join(' ')}</em></div>`).join('')}</div></div>
-    <div class="a-block ab-in" id="a-articles"><h3>Articles & insights</h3>${arts}</div>
+    ${(S.articles || []).length ? `<div class="a-block ab-in" id="a-articles"><h3>Articles & insights</h3>${arts}</div>` : ''}
     <div class="a-block ab-in"><h3>Outside work</h3><ul class="tags">${[...(A.interests || []), ...(A.languages || []).map(l => 'Speaks ' + l)].map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>
     <div class="about-peers" id="about-peers"></div>
     <div class="about-cta ab-in"><h3>${esc(S.finale?.statement || '')}</h3><p>${esc(S.finale?.note || '')}</p><div class="btn-row">${links('about').map(l => l.ph ? `<button class="btn ghost" type="button" data-ph="${esc(l.ph)}">${esc(l.label)} ${I.out}</button>` : `<a class="btn" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} ${I.out}</a>`).join('')}<button class="btn ghost" type="button" data-act="resume">Résumé ${I.doc}</button></div>${C.email ? `<p class="contact-line">${esc(C.email)}</p>` : ''}</div>`;
