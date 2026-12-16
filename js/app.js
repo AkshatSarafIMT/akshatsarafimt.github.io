@@ -249,7 +249,6 @@ function art(d) {
 function renderGallery() {
   letters($('#signature'), P.fullName);
   $('#avatar').src = P.portrait;
-  $('#avatar-bubble').textContent = `Hi, I’m ${P.firstName} — about me`;
   $('#finale-portrait').src = P.portrait;
   $('#finale-title').textContent = S.finale?.statement || '';
   $('#finale-note').textContent = S.finale?.note || '';
@@ -540,7 +539,6 @@ function openResume() {
 const about = $('#about');
 function renderAbout() {
   const A = S.about || {};
-  $('#about-pills').innerHTML = links('about').map(pillHTML).join('') + `<button class="pill" type="button" data-act="resume">Résumé ${I.out}</button>`;
   const lead = esc(A.lead || '').replace(/\*(.+?)\*/g, '<u>$1</u>');
   const xps = (S.experience || []).map(x => `<details class="xp"><summary><span class="mono">${esc(x.org.split(' ').map(w => w[0]).join('').slice(0, 3))}</span><span><h3>${esc(x.role)}</h3><p class="sub">${esc(x.org)} · ${esc(x.place)}</p></span><span><span class="when">${esc(x.dates)}</span><span class="plus">${I.plus}</span></span></summary>
       <div class="xp-body"><p>${esc(x.summary)}</p><ul>${x.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>${x.achievements?.length ? `<span class="label">Achievements</span><ul>${x.achievements.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}<span class="label">Skills developed</span><ul class="tags">${x.skills.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div></details>`).join('');
