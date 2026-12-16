@@ -41,7 +41,10 @@ svg{flex-shrink:0}
 .gate-portrait:hover{transform:scale(1.04) rotate(-3deg)}
 .gate-portrait:hover img{box-shadow:0 0 0 6px rgba(247,246,242,.14)}
 .gate-portrait:active{transform:scale(.94,1.06)}
-#gate-title{margin:0;font-family:"Fraunces",Georgia,"Times New Roman",serif;font-optical-sizing:auto;font-size:clamp(46px,7.6vw,108px);white-space:nowrap;font-weight:400;letter-spacing:-.035em;line-height:1.02}
+/* Navy page font: change --gate-font to try another Google font */
+.gate{--gate-font:"Plus Jakarta Sans","Geist",system-ui,sans-serif;font-family:var(--gate-font)}
+.gate .pill,.gate .field,.gate .field input,.gate .soft-btn,.gate-footer a,.gate-footer button{font-family:var(--gate-font)}
+#gate-title{margin:0;font-family:var(--gate-font);font-size:clamp(44px,7vw,96px);white-space:nowrap;font-weight:700;letter-spacing:-.035em;line-height:1.04}
 .greeting{display:inline-block;margin:0;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:inherit}
 .greeting:focus-visible{outline-offset:10px;border-radius:4px}
 .lg{position:relative;display:inline-block;white-space:pre}
@@ -60,8 +63,8 @@ svg{flex-shrink:0}
 .lg.pop .lg-t{animation:popt .5s var(--ease)}
 @keyframes popt{0%,40%{opacity:0}100%{opacity:1}}
 
-.gate-role{margin:22px 0 0;font-size:13px;font-weight:500;line-height:1.6;letter-spacing:.14em;text-transform:uppercase;color:#AFC0D3}
-.gate-blurb{max-width:600px;margin:26px 0 0;font-size:clamp(20px,2.1vw,25px);font-weight:400;line-height:1.5;letter-spacing:-.02em;color:rgba(247,246,242,.9);text-wrap:pretty}
+.gate-role{margin:22px 0 0;font-size:13px;font-weight:600;line-height:1.6;letter-spacing:.14em;text-transform:uppercase;color:#AFC0D3}
+.gate-blurb{max-width:600px;margin:26px 0 0;font-size:clamp(19px,2vw,24px);font-weight:400;line-height:1.55;letter-spacing:-.005em;color:rgba(247,246,242,.9);text-wrap:pretty}
 .gate-access{width:100%;margin:38px 0 0;text-align:left}
 .gate-row{display:flex;gap:10px}
 .field{position:relative;flex:1 1 0;isolation:isolate}
