@@ -446,6 +446,29 @@ addEventListener('scroll', () => {
 }, { passive: true });
 addEventListener('resize', () => requestAnimationFrame(layoutDeck));
 
+/* While scrolling, point visitors to the photo button (until they open About) */
+const scrollHintAt = [0.18, 0.5, 0.82];
+let scrollHintIdx = 0, scrollHintT = 0;
+function showScrollHint() {
+  const h = $('#scroll-hint');
+  h.hidden = false; h.classList.remove('show'); void h.offsetWidth; h.classList.add('show');
+  nudgeAvatar();
+  clearTimeout(scrollHintT);
+  scrollHintT = setTimeout(hideScrollHint, 4800);
+}
+function hideScrollHint() {
+  const h = $('#scroll-hint'); h.classList.remove('show');
+  setTimeout(() => { if (!h.classList.contains('show')) h.hidden = true }, 400);
+}
+addEventListener('scroll', () => {
+  if (gallery.hidden || store.get('seenAbout') === '1' || scrollHintIdx >= scrollHintAt.length) return;
+  const p = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  if (p >= scrollHintAt[scrollHintIdx]) {
+    while (scrollHintIdx < scrollHintAt.length && p >= scrollHintAt[scrollHintIdx]) scrollHintIdx++;
+    showScrollHint();
+  }
+}, { passive: true });
+
 /* =========================================================
    SHEETS
    ========================================================= */
@@ -635,7 +658,7 @@ function startAvatarHint() {
   if (!RM) hintTimer = setInterval(nudgeAvatar, 7000);
 }
 function stopAvatarHint() {
-  store.set('seenAbout', '1'); clearInterval(hintTimer);
+  store.set('seenAbout', '1'); clearInterval(hintTimer); hideScrollHint();
   $('#about-btn').classList.remove('hint', 'nudge', 'greet');
 }
 async function enterGallery(from) {
