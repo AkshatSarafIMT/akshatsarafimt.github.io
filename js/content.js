@@ -78,13 +78,14 @@ window.SITE = {
   /* ---------- Cards ----------
      `open` points at an item elsewhere in this file; clicking the card opens it.
      tone: navy | slate | mist | ivory | ink | white
-     motif: flask | candles | rings | globe | dots | steps | book              */
+     motif: flask | candles | rings | globe | dots | steps | book | pages      */
   deck: [
     { title: "Sales and Operations Manager", sub: "East India Trade Corporation · 2023–2026", big: "32 months", small: "Negotiation, procurement and sales in chemicals trading", tone: "navy", motif: "flask", open: { type: "experience", id: "eitc" } },
     { title: "Equity research", sub: "Yashwi Commodities · 2023", big: "Equity research", small: "Reports on publicly listed companies", tone: "mist", motif: "candles", open: { type: "project", id: "equity-research" } },
     { title: "CFA Program", sub: "Level I cleared · Level II candidate", big: "CFA Level I", small: "Cleared · now a Level II candidate", tone: "slate", motif: "rings", open: { type: "certification", index: 0 } },
     { title: "PGDM, Dual Country Programme", sub: "IMT Dubai & Ghaziabad · 2026–2028", big: "PGDM", small: "Institute of Management Technology · Dubai & Ghaziabad", tone: "ivory", motif: "globe", open: { type: "education", index: 0 } },
-    { title: "Volunteering with Pather Sathi", sub: "2024–2026", big: "26 months", small: "Skill-development workshops and teaching for children", tone: "ink", motif: "dots", open: { type: "impact", index: 0 } },
+    { title: "RACE — Research and Consultancy Club", sub: "IMT Ghaziabad · Current", big: "RACE", small: "Company one-pagers, batch articles and live projects for students", tone: "mist", motif: "pages", open: { type: "impact", index: 0 } },
+    { title: "Volunteering with Pather Sathi", sub: "2024–2026", big: "26 months", small: "Skill-development workshops and teaching for children", tone: "ink", motif: "dots", open: { type: "impact", index: 1 } },
     { title: "McKinsey Forward Program", sub: "Completed", big: "McKinsey Forward", small: "Program completed", tone: "white", motif: "steps", open: { type: "certification", index: 1 } },
     { title: "Bachelor of Commerce", sub: "St. Xavier’s College, Kolkata · 2020–2023", big: "B.Com", small: "St. Xavier’s College, Kolkata", tone: "navy", motif: "book", open: { type: "education", index: 1 } }
   ],
@@ -98,6 +99,7 @@ window.SITE = {
       "My first taste of the markets came in 2023, when I spent a summer at Yashwi Commodities preparing research reports on listed companies. Reading annual reports and building a view on a business felt like the most natural thing I’d done.",
       "Then came 32 months at East India Trade Corporation as Sales and Operations Manager. I negotiated terms with chemical manufacturers, reviewed purchase orders for accuracy and compliance, and tracked our progress against monthly targets. It taught me how margins, working capital and relationships actually behave outside a textbook.",
       "Alongside work I volunteered with Pather Sathi for over two years, running skill-development workshops and educational sessions for children, and completed the McKinsey Forward Program.",
+      "At IMT Ghaziabad I’m part of RACE, the research and consultancy club. I prepare and review one-page profiles of companies recruiting on campus, write articles for the whole batch, and reach out to companies to bring in short-term projects for students — including SpringUp Labs, who selected students and are now working with them on a project.",
       "Today I’m most drawn to roles where analysis meets decisions — investment banking, equity research and credit. I’m building the work samples to prove it."
     ],
     motivations: [
@@ -221,13 +223,25 @@ window.SITE = {
   skills: [
     { group: "Finance", items: ["Equity research reports", "Business and corporate finance", "Accounting for decision making", "CFA Level I body of knowledge"] },
     { group: "Business management", items: ["Supplier and client negotiation", "Procurement and PO review", "Sales performance tracking", "Operations management"] },
-    { group: "Research & communication", items: ["Company research", "Report writing", "Business communication", "Workshop facilitation"] },
+    { group: "Research & communication", items: ["Company research", "Company one-pagers", "Report and article writing", "Business communication", "Corporate outreach", "Workshop facilitation"] },
     { group: "Tools", items: ["Microsoft Excel"] },
     { group: "Languages", items: ["English", "Hindi"] }
   ],
 
   /* ---------- Leadership & social impact ---------- */
   impact: [
+    {
+      org: "RACE — Research and Consultancy Club, IMT Ghaziabad",
+      short: "RACE",
+      role: "Member",
+      dates: "Current",
+      length: "Ongoing",
+      points: [
+        "Prepare and review one-page reports on companies that visit campus for recruitment, so students understand what each company does before they apply.",
+        "Write articles that are released to the entire batch.",
+        "Reach out to companies interested in offering short-term projects to students — successfully onboarded SpringUp Labs, which selected students and is currently working with them on a short-term project."
+      ]
+    },
     {
       org: "Pather Sathi",
       role: "Volunteer",

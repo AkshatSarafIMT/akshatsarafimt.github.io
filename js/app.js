@@ -234,7 +234,8 @@ const motifs = {
   globe: '<circle cx="70" cy="110" r="42"/><ellipse cx="70" cy="110" rx="18" ry="42"/><path d="M28 110h84"/><circle cx="170" cy="70" r="26"/><path d="M100 80c20-30 45-35 60-30" stroke-dasharray="4 6"/>',
   dots: Array.from({ length: 30 }, (_, i) => `<circle cx="${20 + (i % 6) * 36}" cy="${30 + Math.floor(i / 6) * 34}" r="${[3, 9, 6, 3, 12, 5][i % 6]}" ${i % 4 === 0 ? 'fill="currentColor"' : ''}/>`).join(''),
   steps: '<path d="M10 180h40v-35h40v-35h40V75h40V40h40"/><circle cx="210" cy="22" r="8" fill="currentColor"/>',
-  book: '<path d="M110 50c-25-14-55-16-85-10v120c30-6 60-4 85 10 25-14 55-16 85-10V40c-30-6-60-4-85 10z"/><path d="M110 50v120"/>'
+  book: '<path d="M110 50c-25-14-55-16-85-10v120c30-6 60-4 85 10 25-14 55-16 85-10V40c-30-6-60-4-85 10z"/><path d="M110 50v120"/>',
+  pages: '<rect x="96" y="14" width="92" height="120" rx="8" transform="rotate(8 142 74)"/><rect x="60" y="30" width="96" height="128" rx="8" fill="currentColor" fill-opacity=".08"/><path d="M76 54h48M76 70h64M76 84h64M76 98h40M76 120h28"/><circle cx="132" cy="122" r="9"/>'
 };
 const deckItems = (S.deck || []);
 function art(d) {
@@ -489,7 +490,7 @@ function itemBody(o) {
   }
   if (o.type === 'impact') {
     const x = (S.impact || [])[o.index] || {};
-    return { kicker: 'Social impact', html: `<p class="eyebrow">${esc(x.dates)}</p><h2 id="sheet-title">${esc(x.role)}, ${esc(x.org)}</h2>${facts([['Organisation', x.org], ['Role', x.role], ['Duration', x.length]])}${blk('What I did', x.points)}` };
+    return { kicker: 'Leadership & impact', html: `<p class="eyebrow">${esc(x.dates)}</p><h2 id="sheet-title">${esc(x.role)}, ${esc(x.org)}</h2>${facts([['Organisation', x.org], ['Role', x.role], ['Duration', x.length]])}${blk('What I did', x.points)}` };
   }
   return { kicker: '', html: '' };
 }
@@ -526,7 +527,7 @@ function openResume() {
     <section><h3>Summary</h3><p>MBA candidate with more than two years of professional experience in sales and operations, skilled in negotiating with suppliers and clients. CFA Level II candidate with experience preparing research reports.</p></section>
     <section><h3>Education</h3>${(S.education || []).map(e => ent(`${e.degree} — ${e.school}`, e.dates, e.notes)).join('')}</section>
     <section><h3>Experience</h3>${(S.experience || []).map(e => ent(`${e.role} — ${e.org}`, `${e.dates} · ${e.place}`, e.points)).join('')}</section>
-    <section><h3>Volunteering</h3>${(S.impact || []).map(e => ent(`${e.role} — ${e.org}`, e.dates, e.points)).join('')}</section>
+    <section><h3>Leadership & volunteering</h3>${(S.impact || []).map(e => ent(`${e.role} — ${e.org}`, e.dates, e.points)).join('')}</section>
     <section><h3>Credentials</h3>${(S.certifications || []).map(c => ent(c.name, c.status, [])).join('')}</section>
     <section><h3>Additional</h3><p>Technical skills: Excel · Languages: ${esc((S.about?.languages || []).join(', '))} · Interests: ${esc((S.about?.interests || []).join(', '))}</p></section>
   </div>`;
@@ -561,7 +562,7 @@ function renderAbout() {
     <div class="a-block ab-in"><h3>Credentials</h3><div class="xp-list">${(S.certifications || []).map(c => `<div class="xl"><span class="mono">${esc(c.issuer.split(' ').map(w => w[0]).join('').slice(0, 3))}</span><strong>${esc(c.name)}</strong><span>${esc(c.status)}</span>${c.detail ? `<em>${esc(c.detail)}</em>` : ''}</div>`).join('')}</div></div>
     <div class="a-block ab-in"><h3>Projects & research</h3><div class="proj-grid">${projs}</div></div>
     <div class="a-block ab-in"><h3>Skills & expertise</h3><div class="skill-grid">${(S.skills || []).map(g => `<div><h3>${esc(g.group)}</h3><ul class="tags">${g.items.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>`).join('')}</div></div>
-    <div class="a-block ab-in"><h3>Leadership & social impact</h3><div class="xp-list">${(S.impact || []).map(x => `<div class="xl"><span class="mono">${esc(x.org.split(' ').map(w => w[0]).join('').slice(0, 3))}</span><strong>${esc(x.role)}, ${esc(x.org)}</strong><span>${esc(x.dates)}</span><em>${x.points.map(esc).join(' ')}</em></div>`).join('')}</div></div>
+    <div class="a-block ab-in"><h3>Leadership & social impact</h3><div class="xp-list">${(S.impact || []).map(x => `<div class="xl"><span class="mono">${esc(x.short || x.org.split(' ').map(w => w[0]).join('').slice(0, 3))}</span><strong>${esc(x.role)}, ${esc(x.org)}</strong><span>${esc(x.dates)}</span><em>${x.points.map(esc).join(' ')}</em></div>`).join('')}</div></div>
     <div class="a-block ab-in" id="a-articles"><h3>Articles & insights</h3>${arts}</div>
     <div class="a-block ab-in"><h3>Outside work</h3><ul class="tags">${[...(A.interests || []), ...(A.languages || []).map(l => 'Speaks ' + l)].map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>
     <div class="about-peers" id="about-peers"></div>
