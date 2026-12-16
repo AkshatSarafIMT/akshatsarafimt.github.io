@@ -399,6 +399,23 @@ function goCard(i) {
   const sc = $('#scrolly'); const y = sc.getBoundingClientRect().top + scrollY + (i + 1) * innerHeight;
   scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' });
 }
+/* grid as the fixed layout (content.js → cardLayout: "grid") */
+function initGridLayout() {
+  gridMode = true;
+  const sc = $('#scrolly');
+  sc.classList.add('grid-mode', 'fixed-grid');
+  $$('.card').forEach(c => { c.style.cssText = '' });
+  if (RM || !('IntersectionObserver' in window)) return;
+  const cards = $$('.card');
+  cards.forEach(c => c.classList.add('g-in'));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const col = cards.indexOf(e.target) % (innerWidth > 900 ? 3 : innerWidth > 700 ? 2 : 1);
+    e.target.style.transitionDelay = col * 90 + 'ms';
+    e.target.classList.add('in'); io.unobserve(e.target);
+  }), { threshold: .15 });
+  cards.forEach(c => io.observe(c));
+}
 function toggleGrid() {
   const sc = $('#scrolly'), btn = $('#view-toggle');
   const cards = $$('.card'), first = cards.map(c => c.getBoundingClientRect());
@@ -632,6 +649,7 @@ addEventListener('hashchange', route);
 /* ---------- boot ---------- */
 renderGate();
 renderGallery();
+if ((S.cardLayout || 'grid') === 'grid') initGridLayout();
 if (DRAFT) {
   const n = document.createElement('div'); n.className = 'draft-note';
   n.textContent = 'Draft mode: placeholders are visible. Set draftMode to false in js/content.js before publishing.';

@@ -67,10 +67,15 @@ window.SITE = {
       { word: "grounded.", icon: "compass" },
       { word: "decisive.", icon: "chart" }
     ],
-    sub: "Scroll through my experience, credentials and work."
+    sub: "My experience, qualifications and credentials at a glance."
   },
 
-  /* ---------- Scroll deck (the big cards) ----------
+  /* How the cards below are shown:
+     "grid"   = all cards at once in a grid (current)
+     "scroll" = one big card at a time, changing as you scroll           */
+  cardLayout: "grid",
+
+  /* ---------- Cards ----------
      `open` points at an item elsewhere in this file; clicking the card opens it.
      tone: navy | slate | mist | ivory | ink | white
      motif: flask | candles | rings | globe | dots | steps | book              */
