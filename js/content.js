@@ -20,7 +20,7 @@ window.SITE = {
     title: "Akshat Saraf · MBA candidate & CFA Level II candidate",
     description:
       "Akshat Saraf — PGDM (MBA) candidate at IMT Dubai and CFA Level II candidate, with nearly three years in sales and operations and a focus on finance.",
-    url: "https://akshatsaraf1234-ui.github.io/akshat-portfolio/"
+    url: "https://akshatsarafimt.github.io/"
   },
 
   person: {
