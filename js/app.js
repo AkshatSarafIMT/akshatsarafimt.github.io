@@ -251,7 +251,7 @@ function art(d) {
 function renderGallery() {
   letters($('#signature'), P.fullName);
   $('#avatar').src = P.portrait;
-  $('#avatar-bubble').innerHTML = `<span class="bb-long">Hi, I’m ${esc(P.firstName)} — about me</span><span class="bb-short">About me</span>`;
+  $('#avatar-bubble').innerHTML = `<span class="bb-long">Hi, I’m ${esc(P.firstName)}, about me</span><span class="bb-short">About me</span>`;
   $('#finale-portrait').src = P.portrait;
   $('#finale-title').textContent = S.finale?.statement || '';
   $('#finale-note').textContent = S.finale?.note || '';
@@ -509,7 +509,7 @@ $$('dialog').forEach(d => {
 });
 const blk = (title, val) => {
   const empty = !val || (Array.isArray(val) && !val.length);
-  if (empty) return DRAFT ? `<div class="block"><h3>${esc(title)}</h3><p class="todo">To add — fill this in js/content.js</p></div>` : '';
+  if (empty) return DRAFT ? `<div class="block"><h3>${esc(title)}</h3><p class="todo">To add: fill this in js/content.js</p></div>` : '';
   if (Array.isArray(val)) return `<div class="block"><h3>${esc(title)}</h3><ul>${val.map(v => `<li>${esc(v)}</li>`).join('')}</ul></div>`;
   return `<div class="block"><h3>${esc(title)}</h3><p>${esc(val)}</p></div>`;
 };
@@ -571,9 +571,9 @@ function openResume() {
       ${!inFrame ? `<button class="btn ghost" type="button" id="cv-print">Print / save as PDF</button>` : ''}
     </div>
     <section><h3>Summary</h3><p>MBA candidate with more than two years of professional experience in sales and operations, skilled in negotiating with suppliers and clients. CFA Level II candidate with experience preparing research reports.</p></section>
-    <section><h3>Education</h3>${(S.education || []).map(e => ent(`${e.degree} — ${e.school}`, e.dates, e.notes)).join('')}</section>
-    <section><h3>Experience</h3>${(S.experience || []).map(e => ent(`${e.role} — ${e.org}`, `${e.dates} · ${e.place}`, e.points)).join('')}</section>
-    <section><h3>Leadership & volunteering</h3>${(S.impact || []).map(e => ent(`${e.role} — ${e.org}`, e.dates, e.points)).join('')}</section>
+    <section><h3>Education</h3>${(S.education || []).map(e => ent(`${e.degree}, ${e.school}`, e.dates, e.notes)).join('')}</section>
+    <section><h3>Experience</h3>${(S.experience || []).map(e => ent(`${e.role}, ${e.org}`, `${e.dates} · ${e.place}`, e.points)).join('')}</section>
+    <section><h3>Leadership & volunteering</h3>${(S.impact || []).map(e => ent(`${e.role}, ${e.org}`, e.dates, e.points)).join('')}</section>
     <section><h3>Credentials</h3>${(S.certifications || []).map(c => ent(c.name, c.status, [])).join('')}</section>
     <section><h3>Additional</h3><p>Technical skills: Excel · Languages: ${esc((S.about?.languages || []).join(', '))} · Interests: ${esc((S.about?.interests || []).join(', '))}</p></section>
   </div>`;

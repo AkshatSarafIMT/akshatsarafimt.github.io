@@ -19,7 +19,7 @@ window.SITE = {
   meta: {
     title: "Akshat Saraf · MBA candidate & CFA Level II candidate",
     description:
-      "Akshat Saraf — PGDM (MBA) candidate at IMT Dubai and CFA Level II candidate, with nearly three years in sales and operations and a focus on finance.",
+      "Akshat Saraf, PGDM (MBA) candidate at IMT Dubai and CFA Level II candidate, with nearly three years in sales and operations and a focus on finance.",
     url: "https://akshatsarafimt.github.io/"
   },
 
@@ -84,7 +84,7 @@ window.SITE = {
     { title: "Equity research", sub: "Yashwi Commodities · 2023", big: "Equity research", small: "Reports on publicly listed companies", tone: "mist", motif: "candles", open: { type: "project", id: "equity-research" } },
     { title: "CFA Program", sub: "Level I cleared · Level II candidate", big: "CFA Level I", small: "Cleared · now a Level II candidate", tone: "slate", motif: "rings", open: { type: "certification", index: 0 } },
     { title: "PGDM, Dual Country Programme", sub: "IMT Dubai & Ghaziabad · 2026–2028", big: "PGDM", small: "Institute of Management Technology · Dubai & Ghaziabad", tone: "ivory", motif: "globe", open: { type: "education", index: 0 } },
-    { title: "RACE — Research and Consultancy Club", sub: "IMT Ghaziabad · Current", big: "RACE", small: "CompViews, batch articles and live projects for students", tone: "mist", motif: "pages", open: { type: "impact", index: 0 } },
+    { title: "RACE: Research and Consultancy Club", sub: "IMT Ghaziabad · Current", big: "RACE", small: "CompViews, batch articles and live projects for students", tone: "mist", motif: "pages", open: { type: "impact", index: 0 } },
     { title: "Volunteering with Pather Sathi", sub: "2024–2026", big: "26 months", small: "Skill-development workshops and teaching for children", tone: "ink", motif: "dots", open: { type: "impact", index: 1 } },
     { title: "McKinsey Forward Program", sub: "Completed", big: "McKinsey Forward", small: "Program completed", tone: "white", motif: "steps", open: { type: "certification", index: 1 } },
     { title: "Bachelor of Commerce", sub: "St. Xavier’s College, Kolkata · 2020–2023", big: "B.Com", small: "St. Xavier’s College, Kolkata", tone: "navy", motif: "book", open: { type: "education", index: 1 } }
@@ -94,21 +94,21 @@ window.SITE = {
   about: {
     greeting: "Hi, nice to meet you",
     summary:
-      "I’m a finance-minded generalist from Kolkata. I learnt business the practical way — negotiating with manufacturers, checking purchase orders line by line and watching a sales target tick closer each month. I’m now pursuing a PGDM at IMT’s Dual Country Programme and preparing for CFA Level II, so I can pair that commercial ground with the rigour of capital markets.",
+      "I’m a finance-minded generalist from Kolkata. I learnt business the practical way: negotiating with manufacturers, checking purchase orders line by line and watching a sales target tick closer each month. I’m now pursuing a PGDM at IMT’s Dual Country Programme and preparing for CFA Level II, so I can pair that commercial ground with the rigour of capital markets.",
     paragraphs: [
       "My first taste of the markets came in 2023, when I spent a summer at Yashwi Commodities preparing research reports on listed companies. Reading annual reports and building a view on a business felt like the most natural thing I’d done.",
       "Then came 32 months at East India Trade Corporation as Sales and Operations Manager. I negotiated terms with chemical manufacturers, reviewed purchase orders for accuracy and compliance, and tracked our progress against monthly targets. It taught me how margins, working capital and relationships actually behave outside a textbook.",
       "Alongside work I volunteered with Pather Sathi for over two years, running skill-development workshops and educational sessions for children, and completed the McKinsey Forward Program.",
-      "At IMT Ghaziabad I’m part of RACE, the research and consultancy club. I prepare and review CompViews, our one-page profiles of companies recruiting on campus, write articles for the whole batch, and reach out to companies to bring in short-term projects for students — including SpringUp Labs, who selected students and are now working with them on a project.",
-      "Today I’m most drawn to roles where analysis meets decisions — investment banking, equity research and credit. I’m building the work samples to prove it."
+      "At IMT Ghaziabad I’m part of RACE, the research and consultancy club. I prepare and review CompViews, our one-page profiles of companies recruiting on campus, write articles for the whole batch, and reach out to companies to bring in short-term projects for students, including SpringUp Labs, who selected students and are now working with them on a project.",
+      "Today I’m most drawn to roles where analysis meets decisions: investment banking, equity research and credit. I’m building the work samples to prove it."
     ],
     motivations: [
       "Understanding what really drives a company’s numbers",
       "Turning messy commercial reality into a clear recommendation",
-      "Learning in public — and giving back through teaching"
+      "Learning in public and giving back through teaching"
     ],
     // short line shown under the portrait in the About page; *word* is underlined
-    lead: "I’m a commerce graduate and MBA candidate who learnt business by *doing it* — and I’m now building the analytical depth to match.",
+    lead: "I’m a commerce graduate and MBA candidate who learnt business by *doing it*, and I’m now building the analytical depth to match.",
     interests: ["Fitness & sports", "Corporate news"],
     languages: ["English", "Hindi"]
   },
@@ -152,7 +152,7 @@ window.SITE = {
     {
       school: "Institute of Management Technology (IMT)",
       short: "IMT",
-      degree: "Post Graduate Diploma in Management — Dual Country Programme",
+      degree: "Post Graduate Diploma in Management, Dual Country Programme",
       place: "Dubai, UAE & Ghaziabad, India",
       dates: "2026 – 2028",
       notes: [
@@ -172,7 +172,7 @@ window.SITE = {
   /* ---------- Certifications ---------- */
   certifications: [
     {
-      name: "CFA Program — Level I",
+      name: "CFA Program, Level I",
       issuer: "CFA Institute",
       status: "Cleared",
       detail: "Currently a Level II candidate."
@@ -231,15 +231,15 @@ window.SITE = {
   /* ---------- Leadership & social impact ---------- */
   impact: [
     {
-      org: "RACE — Research and Consultancy Club, IMT Ghaziabad",
+      org: "RACE (Research and Consultancy Club), IMT Ghaziabad",
       short: "RACE",
       role: "Member",
       dates: "Current",
       length: "Ongoing",
       points: [
-        "Prepare and review CompViews — one-page reports on companies that visit campus for recruitment, so students understand what each company does before they apply.",
+        "Prepare and review CompViews, one-page reports on companies that visit campus for recruitment, so students understand what each company does before they apply.",
         "Write articles that are released to the entire batch.",
-        "Reach out to companies interested in offering short-term projects to students — successfully onboarded SpringUp Labs, which selected students and is currently working with them on a short-term project."
+        "Reach out to companies interested in offering short-term projects to students; successfully onboarded SpringUp Labs, which selected students and is currently working with them on a short-term project."
       ]
     },
     {
@@ -269,7 +269,7 @@ window.SITE = {
   testimonials: [
     { placeholder: true, quote: "A genuine recommendation from a manager or colleague will appear here.", name: "Recommender’s name", title: "Designation", org: "Organisation", relation: "Managed Akshat at …", label: "placeholder" },
     { placeholder: true, quote: "Ask a professor, mentor or client for two or three sentences about working with you.", name: "Recommender’s name", title: "Designation", org: "Organisation", relation: "Taught Akshat at …", label: "placeholder" },
-    { placeholder: true, quote: "Keep quotes short and specific — one concrete behaviour beats a list of adjectives.", name: "Recommender’s name", title: "Designation", org: "Organisation", relation: "Worked with Akshat on …", label: "placeholder" }
+    { placeholder: true, quote: "Keep quotes short and specific: one concrete behaviour beats a list of adjectives.", name: "Recommender’s name", title: "Designation", org: "Organisation", relation: "Worked with Akshat on …", label: "placeholder" }
     // { quote: "…", name: "Full name", title: "Designation", org: "Company", relation: "Akshat’s manager", label: "recommended" }
   ],
 
